@@ -1,7 +1,6 @@
 ﻿using FirstAPI.Data;
 using FirstAPI.Models;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace FirstAPI.Controllers
 {
@@ -9,75 +8,75 @@ namespace FirstAPI.Controllers
     [ApiController]
     public class BooksController : ControllerBase
     {
-        private FirstAPIContext _context;
+        private DapperRepository _dapperRepository;
 
-        public BooksController(FirstAPIContext context)
+        public BooksController(DapperRepository dapperRepository)
         {
-            _context = context;
+            _dapperRepository = dapperRepository;
         }
 
         //Dotnet ActionResult == ResultEntity Spring
         [HttpGet]
         public async Task<ActionResult<List<Book>>> GetBooks()
         {
-            return Ok(await _context.Books.ToListAsync());
+            return Ok(await _dapperRepository.GetBooks());
         }
 
-        [HttpGet("{id}")]
-        public async Task<ActionResult<Book>> GetBookById(int id)
-        {
-            var book = await _context.Books.FindAsync(id);
+        //[HttpGet("{id}")]
+        //public async Task<ActionResult<Book>> GetBookById(int id)
+        //{
+        //    var book = await _context.Books.FindAsync(id);
 
-            if (book == null)
-                return NotFound($"Book id {id} not found");
+        //    if (book == null)
+        //        return NotFound($"Book id {id} not found");
 
-            return Ok(book);
-        }
+        //    return Ok(book);
+        //}
 
-        [HttpPost]
-        public async Task<ActionResult<Book>> CreatABook(Book newBook)
-        {
-            if (newBook == null)
-                return BadRequest();
+        //[HttpPost]
+        //public async Task<ActionResult<Book>> CreatABook(Book newBook)
+        //{
+        //    if (newBook == null)
+        //        return BadRequest();
 
-            _context.Books.Add(newBook);
-            await _context.SaveChangesAsync();
+        //    _context.Books.Add(newBook);
+        //    await _context.SaveChangesAsync();
 
-            return CreatedAtAction(
-                nameof(GetBookById), // <---- Método para recuperar posteriormente o recurso criado, retorna como location no http response
-                new { Id = newBook.Id }, // <-- ID do recurso criado que também retornará
-                newBook // <--- O proprio recurso
-                );
-        }
+        //    return CreatedAtAction(
+        //        nameof(GetBookById), // <---- Método para recuperar posteriormente o recurso criado, retorna como location no http response
+        //        new { Id = newBook.Id }, // <-- ID do recurso criado que também retornará
+        //        newBook // <--- O proprio recurso
+        //        );
+        //}
 
-        [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateABook(int id, Book bookUpdateRequest)
-        {
-            var book = await _context.Books.FindAsync(id);
+        //[HttpPut("{id}")]
+        //public async Task<IActionResult> UpdateABook(int id, Book bookUpdateRequest)
+        //{
+        //    var book = await _context.Books.FindAsync(id);
 
-            if (book == null)
-                return NotFound();
+        //    if (book == null)
+        //        return NotFound();
 
-            book.Author = bookUpdateRequest.Author;
-            book.Title = bookUpdateRequest.Title;
-            book.YearPublished = bookUpdateRequest.YearPublished;
+        //    book.Author = bookUpdateRequest.Author;
+        //    book.Title = bookUpdateRequest.Title;
+        //    book.YearPublished = bookUpdateRequest.YearPublished;
 
-            await _context.SaveChangesAsync();
+        //    await _context.SaveChangesAsync();
 
-            return NoContent();
-        }
+        //    return NoContent();
+        //}
 
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteABook(int id)
-        {
-            var book = await _context.Books.FindAsync(id);
+        //[HttpDelete("{id}")]
+        //public async Task<IActionResult> DeleteABook(int id)
+        //{
+        //    var book = await _context.Books.FindAsync(id);
 
-            if (book == null)
-                return NotFound();
+        //    if (book == null)
+        //        return NotFound();
 
-            await _context.Books.Where(book => book.Id == id).ExecuteDeleteAsync();
+        //    await _context.Books.Where(book => book.Id == id).ExecuteDeleteAsync();
 
-            return NoContent();
-        }
+        //    return NoContent();
+        //}
     }
 }

@@ -1,5 +1,4 @@
 using FirstAPI.Data;
-using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,9 +9,7 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 //injetando a configuração feita no appsettings.
-builder.Services.AddDbContext<FirstAPIContext>(options =>
-        options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"))
-    );
+builder.Services.AddScoped<DapperRepository>();
 
 // Build do app como um todo.
 var app = builder.Build();
