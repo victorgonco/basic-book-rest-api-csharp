@@ -24,7 +24,6 @@ Content-Type: application/json
 PUT {{rootURL}}/api/books/7
 Content-Type: application/json
 {
-  "id": 6,
   "title": "Livro 666",
   "author": "Autor do livro 666",
   "yearPublished": 1999
