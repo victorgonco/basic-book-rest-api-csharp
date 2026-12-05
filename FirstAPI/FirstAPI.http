@@ -1,0 +1,35 @@
+@rootURL = http://localhost:5209
+
+GET {{rootURL}}/api/books
+Accept: application/json
+
+###
+
+GET {{rootURL}}/api/books/5
+Accept: application/json
+
+###
+
+POST {{rootURL}}/api/books
+Content-Type: application/json
+{
+  "id": 7,
+  "title": "Livro 7",
+  "author": "Autor do livro 7",
+  "yearPublished": 2025
+}
+
+###
+
+PUT {{rootURL}}/api/books/5
+Content-Type: application/json
+{
+  "id": 6,
+  "title": "Livro 666",
+  "author": "Autor do livro 666",
+  "yearPublished": 1999
+}
+
+###
+
+DELETE {{rootURL}}/api/books/1
