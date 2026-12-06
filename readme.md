@@ -1,4 +1,4 @@
-# FirstAPI
+# BooksRestApi
 
 This repository is a simple initial rest api lecture in dotnet 10.
 
