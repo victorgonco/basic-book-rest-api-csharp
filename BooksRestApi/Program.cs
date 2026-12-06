@@ -1,4 +1,4 @@
-using FirstAPI.Data;
+using BooksRestApi.Data;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,7 +10,7 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 //injetando a configuração feita no appsettings.
-builder.Services.AddDbContext<FirstAPIContext>(options =>
+builder.Services.AddDbContext<BooksRestApiContext>(options =>
         options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"))
     );
 

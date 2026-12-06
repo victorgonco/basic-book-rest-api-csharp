@@ -8,7 +8,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 // EntityFrameworkCore\Add-Migration "book model added"
 // e 
 //EntityFrameworkCore\Update-Database
-namespace FirstAPI.Migrations
+namespace BooksRestApi.Migrations
 {
     /// <inheritdoc />
     public partial class bookmodeladded : Migration

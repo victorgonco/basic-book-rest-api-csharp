@@ -4,7 +4,7 @@
 
 #pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
 
-namespace FirstAPI.Migrations
+namespace BooksRestApi.Migrations
 {
     /// <inheritdoc />
     public partial class bookdataadded : Migration

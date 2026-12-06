@@ -1,17 +1,17 @@
-﻿using FirstAPI.Data;
-using FirstAPI.Models;
+﻿using BooksRestApi.Data;
+using BooksRestApi.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace FirstAPI.Controllers
+namespace BooksRestApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
     public class BooksController : ControllerBase
     {
-        private FirstAPIContext _context;
+        private BooksRestApiContext _context;
 
-        public BooksController(FirstAPIContext context)
+        public BooksController(BooksRestApiContext context)
         {
             _context = context;
         }

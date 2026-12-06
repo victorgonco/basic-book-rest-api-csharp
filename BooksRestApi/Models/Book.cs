@@ -1,4 +1,4 @@
-﻿namespace FirstAPI.Models
+﻿namespace BooksRestApi.Models
 {
     public class Book
     {

@@ -32,4 +32,4 @@ Content-Type: application/json
 
 ###
 
-DELETE {{rootURL}}/api/books/1
+DELETE {{rootURL}}/api/books/5

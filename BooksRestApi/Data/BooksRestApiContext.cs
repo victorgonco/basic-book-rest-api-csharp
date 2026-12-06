@@ -1,12 +1,12 @@
 ﻿
-using FirstAPI.Models;
+using BooksRestApi.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace FirstAPI.Data
+namespace BooksRestApi.Data
 {
-    public class FirstAPIContext : DbContext
+    public class BooksRestApiContext : DbContext
     {
-        public FirstAPIContext(DbContextOptions<FirstAPIContext> options) : base(options) { }
+        public BooksRestApiContext(DbContextOptions<BooksRestApiContext> options) : base(options) { }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
